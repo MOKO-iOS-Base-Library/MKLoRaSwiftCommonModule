@@ -30,6 +30,7 @@ public class MKLoRaSwiftAlarmPayloadSettingsController: MKSwiftBaseViewControlle
 
     public override func viewDidLoad() {
         super.viewDidLoad()
+        MKLoRaSwiftKeyboardManager.registerDodgeView(view)
         loadSubViews()
         readDataFromDevice()
     }

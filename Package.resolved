@@ -1,5 +1,5 @@
 {
-  "originHash" : "f55e4011defe0333b69480386998911ad991d8249bc4a72da240d81062b22547",
+  "originHash" : "0a73fc812f958d4b865dd623d43b3e563b23e1f011831cc118159d2a4bf41c1c",
   "pins" : [
     {
       "identity" : "ios-ble-library",
@@ -44,6 +44,15 @@
       "state" : {
         "revision" : "650c16e087dbcebb2f7c16513abd3d3463d6524d",
         "version" : "1.15.1"
+      }
+    },
+    {
+      "identity" : "iqkeyboardmanager",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/hackiftekhar/IQKeyboardManager.git",
+      "state" : {
+        "revision" : "c00b1ae9fa1ad8af4465bb6ca901f6943fc98eba",
+        "version" : "6.5.16"
       }
     },
     {

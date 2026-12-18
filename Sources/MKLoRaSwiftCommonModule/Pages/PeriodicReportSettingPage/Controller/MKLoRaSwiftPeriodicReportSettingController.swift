@@ -26,6 +26,7 @@ public class MKLoRaSwiftPeriodicReportSettingController: MKSwiftBaseViewControll
 
     public override func viewDidLoad() {
         super.viewDidLoad()
+        MKLoRaSwiftKeyboardManager.registerDodgeView(view)
         loadSubViews()
         readDataFromDevice()
     }

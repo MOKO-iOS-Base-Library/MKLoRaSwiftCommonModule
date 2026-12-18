@@ -82,6 +82,7 @@ public class MKLoRaSwiftSynDataController: MKSwiftBaseViewController {
 
     public override func viewDidLoad() {
         super.viewDidLoad()
+        MKLoRaSwiftKeyboardManager.registerDodgeView(view)
         loadSubViews()
         readDataFromLocal()
         pageProtocol?.startReceiveStorageData(handler: { [weak self] content in

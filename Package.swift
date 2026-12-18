@@ -18,6 +18,7 @@ let package = Package(
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKSwiftBleModule.git", from: "1.1.3"),
         .package(url: "https://github.com/nordicsemi/IOS-DFU-Library.git", from: "4.17.0"),
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKDFUWapper.git", from: "1.0.6"),
+        .package(url: "https://github.com/hackiftekhar/IQKeyboardManager.git", from: "6.5.9"),
     ],
     targets: [
         .target(
@@ -29,6 +30,7 @@ let package = Package(
                 .product(name: "SnapKit", package: "SnapKit"),
                 .product(name: "NordicDFU", package: "IOS-DFU-Library"),
                 .product(name: "MKDFUWapper", package: "MKDFUWapper"),
+                .product(name: "IQKeyboardManagerSwift", package: "IQKeyboardManager"),
             ],
             path: "Sources",
             resources: [.process("Assets")],

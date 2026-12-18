@@ -36,6 +36,7 @@ public class MKLoRaSwiftLightMonitorSettingsController: MKSwiftBaseViewControlle
 
     public override func viewDidLoad() {
         super.viewDidLoad()
+        MKLoRaSwiftKeyboardManager.registerDodgeView(view)
         setNavTitleFont(MKFont.font(15))
         loadSubViews()
         loadSectionDatas()

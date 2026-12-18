@@ -29,6 +29,7 @@ public class MKLoRaSwiftVibrationController: MKSwiftBaseViewController {
 
     public override func viewDidLoad() {
         super.viewDidLoad()
+        MKLoRaSwiftKeyboardManager.registerDodgeView(view)
         loadSubViews()
         readDataFromDevice()
     }

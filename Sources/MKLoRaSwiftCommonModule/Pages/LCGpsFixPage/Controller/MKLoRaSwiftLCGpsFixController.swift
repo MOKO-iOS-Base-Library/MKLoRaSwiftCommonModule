@@ -28,6 +28,7 @@ public class MKLoRaSwiftLCGpsFixController: MKSwiftBaseViewController {
 
     public override func viewDidLoad() {
         super.viewDidLoad()
+        MKLoRaSwiftKeyboardManager.registerDodgeView(view)
         loadSubViews()
         readDatasFromDevice()
     }

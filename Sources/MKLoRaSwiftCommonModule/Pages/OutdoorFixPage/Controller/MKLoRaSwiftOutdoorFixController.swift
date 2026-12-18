@@ -26,6 +26,7 @@ public class MKLoRaSwiftOutdoorFixController: MKSwiftBaseViewController {
 
     public override func viewDidLoad() {
         super.viewDidLoad()
+        MKLoRaSwiftKeyboardManager.registerDodgeView(view)
         rightButton.setImage(MKLoRaSwiftResource.icon(name: "mk_loraModule_loraDeviceMode_slotSaveIcon"), for: .normal)
         loadSubViews()
         readDatasFromDevice()
