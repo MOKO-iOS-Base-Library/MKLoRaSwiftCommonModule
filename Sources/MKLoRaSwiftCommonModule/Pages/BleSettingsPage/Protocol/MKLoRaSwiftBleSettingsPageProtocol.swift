@@ -47,7 +47,7 @@ public protocol MKLoRaSwiftBleSettingsPageProtocol: AnyObject {
     /// ADV Name 最大输入长度，默认 16（AF/AI 为 20）
     var bleSettingsPageAdvNameMaxLength: Int { get }
 
-    /// Beacon Mode 开启时是否仍显示 Broadcast Timeout，默认 false（Beacon Mode 下隐藏）
+    /// 已废弃：Broadcast Timeout 行仅由 Beacon Mode 开关控制（开启显示，关闭隐藏），该属性不再参与判断
     var bleSettingsPageAlwaysShowBroadcastTimeout: Bool { get }
 
     /// 页面标题，默认 Bluetooth Settings

@@ -269,9 +269,8 @@ extension MKLoRaSwiftBleSettingsController: UITableViewDataSource {
             return section2List.count
         }
         if section == 3 {
-            let alwaysShowTimeout = pageProtocol?.bleSettingsPageAlwaysShowBroadcastTimeout ?? false
-            let beaconMode = pageProtocol?.beaconMode ?? false
-            return (beaconMode && !alwaysShowTimeout) ? 0 : section3List.count
+            // Beacon Mode 开启时才显示 Broadcast Timeout，关闭时隐藏
+            return (pageProtocol?.beaconMode ?? false) ? section3List.count : 0
         }
         if section == 4 { return section4List.count }
         if section == 5 { return (pageProtocol?.needPassword ?? false) ? section5List.count : 0 }
