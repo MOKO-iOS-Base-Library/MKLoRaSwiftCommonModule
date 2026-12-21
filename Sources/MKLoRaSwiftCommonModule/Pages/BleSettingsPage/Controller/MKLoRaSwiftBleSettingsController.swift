@@ -121,8 +121,8 @@ public class MKLoRaSwiftBleSettingsController: MKSwiftBaseViewController {
         if let maxLength = pageProtocol?.bleSettingsPageAdvIntervalMaxLength {
             intervalMaxLength = maxLength
         }
-        if let placeholder = pageProtocol?.bleSettingsPageAdvIntervalPlaceholder(),
-           MKValid.isStringValid(placeholder) {
+        // 与 OC 一致：业务实现该方法时直接采用其返回值
+        if let placeholder = pageProtocol?.bleSettingsPageAdvIntervalPlaceholder() {
             intervalPlaceholder = placeholder
         }
 
@@ -140,11 +140,8 @@ public class MKLoRaSwiftBleSettingsController: MKSwiftBaseViewController {
     private func loadSection1Datas() {
         let cellModel = MKLoRaSwiftTxPowerCellModel()
         cellModel.txPower = pageProtocol?.txPower ?? 0
-        if let txPowerList = pageProtocol?.bleSettingsPageTxPowerValues(), !txPowerList.isEmpty {
-            cellModel.txPowerList = txPowerList
-        } else {
-            cellModel.txPowerList = ["0dBm"]
-        }
+        // 与 OC 一致：业务实现了档位列表就直接使用，不再额外做空数组兜底
+        cellModel.txPowerList = pageProtocol?.bleSettingsPageTxPowerValues() ?? ["0dBm"]
         if let customNote = pageProtocol?.bleSettingsPageTxPowerNoteText(),
            MKValid.isStringValid(customNote) {
             cellModel.customNoteText = customNote
