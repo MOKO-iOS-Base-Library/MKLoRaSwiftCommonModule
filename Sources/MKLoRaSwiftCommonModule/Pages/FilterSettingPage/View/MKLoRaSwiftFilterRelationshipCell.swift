@@ -101,6 +101,7 @@ public class MKLoRaSwiftFilterRelationshipCell: MKSwiftBaseCell {
         let pickView = MKSwiftPickerView()
         pickView.showPickView(with: dataModel.dataList, selectedRow: index, selectionHandler: { [weak self] currentRow in
             guard let self = self, let dataModel = self.dataModel else { return }
+            dataModel.dataListIndex = currentRow
             self.rightButton.setTitle(dataModel.dataList[currentRow], for: .normal)
             self.delegate?.mk_loraFilterRelationshipChanged(dataModel.index, dataListIndex: currentRow)
         })

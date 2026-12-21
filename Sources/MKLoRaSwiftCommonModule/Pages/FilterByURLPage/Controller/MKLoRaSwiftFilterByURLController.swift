@@ -1,0 +1,179 @@
+//
+//  MKLoRaSwiftFilterByURLController.swift
+//  MKLoRaSwiftCommonModule
+//
+//  Created by aa on 2026/12/21.
+//
+
+import UIKit
+import SnapKit
+
+import MKBaseSwiftModule
+import MKSwiftCustomUI
+
+public class MKLoRaSwiftFilterByURLController: MKSwiftBaseViewController {
+
+    public var pageProtocol: MKLoRaSwiftFilterByURLPageProtocol?
+
+    private lazy var tableView: MKSwiftBaseTableView = {
+        let tableView = MKSwiftBaseTableView(frame: .zero, style: .plain)
+        tableView.backgroundColor = MKColor.rgb(242, 242, 242)
+        tableView.delegate = self
+        tableView.dataSource = self
+        return tableView
+    }()
+
+    private var section0List: [MKSwiftTextSwitchCellModel] = []
+    private var section1List: [MKSwiftFilterNormalTextFieldCellModel] = []
+
+    public override func viewDidLoad() {
+        super.viewDidLoad()
+        MKLoRaSwiftKeyboardManager.registerDodgeView(view)
+        loadSubViews()
+        readDataFromDevice()
+    }
+
+    // MARK: - super method
+
+    public override func rightButtonMethod() {
+        configDataToDevice()
+    }
+
+    // MARK: - interface
+
+    private func readDataFromDevice() {
+        MKSwiftHudManager.shared.showHUD(with: "Reading...", in: view, isPenetration: false)
+        pageProtocol?.readData(sucBlock: { [weak self] in
+            guard let self = self else { return }
+            MKSwiftHudManager.shared.hide()
+            self.loadSectionDatas()
+        }, failedBlock: { [weak self] error in
+            guard let self = self else { return }
+            MKSwiftHudManager.shared.hide()
+            self.view.showCentralToast(error.userInfo["errorInfo"] as? String ?? "")
+        })
+    }
+
+    private func configDataToDevice() {
+        MKSwiftHudManager.shared.showHUD(with: "Config...", in: view, isPenetration: false)
+        pageProtocol?.configData(sucBlock: { [weak self] in
+            guard let self = self else { return }
+            MKSwiftHudManager.shared.hide()
+            self.view.showCentralToast("Setup succeed!")
+        }, failedBlock: { [weak self] error in
+            guard let self = self else { return }
+            MKSwiftHudManager.shared.hide()
+            self.view.showCentralToast(error.userInfo["errorInfo"] as? String ?? "")
+        })
+    }
+
+    // MARK: - loadSectionDatas
+
+    private func loadSectionDatas() {
+        loadSection0Datas()
+        loadSection1Datas()
+
+        tableView.reloadData()
+    }
+
+    private func loadSection0Datas() {
+        let cellModel = MKSwiftTextSwitchCellModel()
+        cellModel.index = 0
+        cellModel.msg = "Eddystone-URL"
+        cellModel.isOn = pageProtocol?.isOn ?? false
+        section0List.append(cellModel)
+    }
+
+    private func loadSection1Datas() {
+        let cellModel1 = MKSwiftFilterNormalTextFieldCellModel()
+        cellModel1.index = 0
+        cellModel1.msg = "URL"
+        cellModel1.textFieldType = .normal
+        cellModel1.textPlaceholder = "0-100 Characters"
+        cellModel1.textFieldValue = pageProtocol?.url ?? ""
+        cellModel1.maxLength = 100
+        section1List.append(cellModel1)
+    }
+
+    // MARK: - UI
+
+    private func loadSubViews() {
+        defaultTitle = pageProtocol?.pageTitle
+        rightButton.setImage(MKLoRaSwiftResource.icon(name: "mk_loraModule_loraDeviceMode_slotSaveIcon"), for: .normal)
+        view.addSubview(tableView)
+        tableView.snp.makeConstraints { make in
+            make.left.right.equalTo(0)
+            make.top.equalTo(view).offset(MKLayout.topBarHeight)
+            make.bottom.equalTo(view).offset(-MKLayout.safeAreaBottom)
+        }
+    }
+}
+
+// MARK: - UITableViewDelegate
+extension MKLoRaSwiftFilterByURLController: UITableViewDelegate {
+
+    public func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        if indexPath.section == 0 {
+            return 44
+        }
+        return 70
+    }
+}
+
+// MARK: - UITableViewDataSource
+extension MKLoRaSwiftFilterByURLController: UITableViewDataSource {
+
+    public func numberOfSections(in tableView: UITableView) -> Int {
+        return 2
+    }
+
+    public func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        if section == 0 {
+            return section0List.count
+        }
+        if section == 1 {
+            return section1List.count
+        }
+        return 0
+    }
+
+    public func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        if indexPath.section == 0 {
+            let cell = MKSwiftTextSwitchCell.initCellWithTableView(tableView)
+            cell.dataModel = section0List[indexPath.row]
+            cell.delegate = self
+            return cell
+        }
+        let cell = MKSwiftFilterNormalTextFieldCell.initCellWithTableView(tableView)
+        cell.dataModel = section1List[indexPath.row]
+        cell.delegate = self
+        return cell
+    }
+}
+
+// MARK: - MKSwiftTextSwitchCellDelegate
+extension MKLoRaSwiftFilterByURLController: MKSwiftTextSwitchCellDelegate {
+
+    public func MKSwiftTextSwitchCellStatusChanged(isOn: Bool, index: Int) {
+        if index == 0 {
+            pageProtocol?.isOn = isOn
+            let cellModel = section0List[0]
+            cellModel.isOn = isOn
+            return
+        }
+    }
+}
+
+// MARK: - MKSwiftFilterNormalTextFieldCellDelegate
+extension MKLoRaSwiftFilterByURLController: MKSwiftFilterNormalTextFieldCellDelegate {
+
+    public func mk_filterNormalTextFieldValueChanged(_ text: String, index: Int) {
+        if index == 0 {
+            // URL
+            pageProtocol?.url = text
+            let cellModel = section1List[0]
+            cellModel.textFieldValue = text
+            return
+        }
+    }
+}
