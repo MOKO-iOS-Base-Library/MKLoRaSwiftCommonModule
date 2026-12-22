@@ -40,7 +40,7 @@ public protocol MKLoRaSwiftTimingModePageProtocol: MKLoRaSwiftDeviceModePageBase
 public extension MKLoRaSwiftTimingModePageProtocol {
 
     var strategyDataList: [String] {
-        ["BLE", "GPS", "BLE+GPS", "BLE*GPS", "BLE&GPS"]
+        ["BLE", "GPS", "BLE+GPS", "BLE*GPS"]
     }
 
     var hideStrategy: Bool {
