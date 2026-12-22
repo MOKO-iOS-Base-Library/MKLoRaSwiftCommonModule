@@ -48,6 +48,30 @@ public protocol MKLoRaSwiftBleFixPageProtocol: AnyObject {
 
     func bleFixPagePushFilterByRawData(from controller: UIViewController)
 
+    // MARK: - 可选成员（对应 OC 的 @optional，必须有声明才能动态派发）
+
+    /// Bluetooth Fix Mechanism，-1 表示设备不支持
+    var priority: Int { get set }
+
+    func priorityDataList() -> [String]
+
+    func priorityChanged(_ dataListIndex: Int)
+
+    /// Scanning Type/PHY，-1 表示设备不支持
+    var phy: Int { get set }
+
+    func phyDataList() -> [String]
+
+    func phyChanged(_ dataListIndex: Int)
+
+    func bleFixPagePushFilterByAdvName(from controller: UIViewController)
+
+    func hasPayloadContentsSection() -> Bool
+
+    func payloadContentsTitle() -> String?
+
+    func bleFixPagePushPayloadContents(from controller: UIViewController)
+
     // MARK: - 核心（必填）
 
     func readData(sucBlock: @escaping () -> Void, failedBlock: @escaping (NSError) -> Void)
