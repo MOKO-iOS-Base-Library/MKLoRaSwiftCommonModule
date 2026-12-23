@@ -270,7 +270,7 @@ public class MKLoRaSwiftSettingController: MKSwiftBaseViewController {
         let cellModel = MKLoRaSwiftSettingCHCellModel()
         cellModel.index = 0
         cellModel.msg = "CH"
-        cellModel.noteMsg = "*It is only used for US915,AU915"
+        cellModel.noteMsg = pageProtocol?.CHNoteMsg() ?? "*It is only used for US915,AU915"
         cellModel.noteMsgColor = MKColor.rgb(102, 102, 102)
         cellModel.chLowValueList = pageProtocol?.CHLValueList() ?? []
         cellModel.chLowIndex = getCurrentCHLIndex()
@@ -283,7 +283,7 @@ public class MKLoRaSwiftSettingController: MKSwiftBaseViewController {
         let dutyModel = MKSwiftTextSwitchCellModel()
         dutyModel.index = 0
         dutyModel.msg = "Duty-cycle"
-        dutyModel.noteMsg = "*It is only used for EU868 and RU864. Off: The uplink report interval will not be limit by region freqency. On:The uplink report interval will be limit by region freqency."
+        dutyModel.noteMsg = pageProtocol?.dutyCycleNoteMsg() ?? "*It is only used for EU868 and RU864. Off: The uplink report interval will not be limit by region freqency. On:The uplink report interval will be limit by region freqency."
         dutyModel.noteMsgColor = MKColor.rgb(102, 102, 102)
         dutyModel.isOn = pageProtocol?.dutyIsOn ?? false
         optionsList2.append(dutyModel)
@@ -296,7 +296,7 @@ public class MKLoRaSwiftSettingController: MKSwiftBaseViewController {
         joinModel.dataList = pageProtocol?.DRValueList() ?? []
         joinModel.buttonLabelFont = MKFont.font(13)
         joinModel.dataListIndex = pageProtocol?.join ?? 0
-        joinModel.noteMsg = "*It is only used for EU868,KR920, IN865, RU864."
+        joinModel.noteMsg = pageProtocol?.DRForJoinNoteMsg() ?? "*It is only used for EU868,KR920, IN865, RU864."
         joinModel.noteMsgColor = MKColor.rgb(102, 102, 102)
         optionsList3.append(joinModel)
     }

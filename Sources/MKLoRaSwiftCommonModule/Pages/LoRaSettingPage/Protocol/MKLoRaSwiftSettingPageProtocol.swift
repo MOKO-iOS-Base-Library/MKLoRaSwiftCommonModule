@@ -161,4 +161,16 @@ public extension MKLoRaSwiftSettingPageProtocol {
         guard lowIndex < drlList.count else { return drlList }
         return Array(drlList[lowIndex...])
     }
+
+    func CHNoteMsg() -> String {
+        "*It is only used for US915,AU915"
+    }
+
+    func dutyCycleNoteMsg() -> String {
+        "*It is only used for EU868 and RU864. Off: The uplink report interval will not be limit by region freqency. On:The uplink report interval will be limit by region freqency."
+    }
+
+    func DRForJoinNoteMsg() -> String {
+        "*It is only used for EU868,KR920, IN865, RU864."
+    }
 }
