@@ -102,17 +102,27 @@ public class MKLoRaSwiftTimeSegmentedCell: MKSwiftBaseCell {
         return hourList
     }()
 
-    private lazy var minuteGearList: [String] = {
-        var minuteGearList: [String] = []
+    /// 分钟档位展示列表，不设置时默认 00~59
+    public var minuteGearList: [String]?
+
+    private lazy var defaultMinuteGearList: [String] = {
+        var defaultMinuteGearList: [String] = []
         for i in 0..<60 {
             var minute = "\(i)"
             if minute.count == 1 {
                 minute = "0" + minute
             }
-            minuteGearList.append(minute)
+            defaultMinuteGearList.append(minute)
         }
-        return minuteGearList
+        return defaultMinuteGearList
     }()
+
+    private var currentMinuteGearList: [String] {
+        if let minuteGearList = minuteGearList, !minuteGearList.isEmpty {
+            return minuteGearList
+        }
+        return defaultMinuteGearList
+    }
 
     // MARK: - Class Methods
 
@@ -334,14 +344,14 @@ public class MKLoRaSwiftTimeSegmentedCell: MKSwiftBaseCell {
         if dataModel.startHour >= 0 && dataModel.startHour < hourList.count {
             startHourButton.setTitle(hourList[dataModel.startHour], for: .normal)
         }
-        if dataModel.startMinuteGear >= 0 && dataModel.startMinuteGear < minuteGearList.count {
-            startMinuteButton.setTitle(minuteGearList[dataModel.startMinuteGear], for: .normal)
+        if dataModel.startMinuteGear >= 0 && dataModel.startMinuteGear < currentMinuteGearList.count {
+            startMinuteButton.setTitle(currentMinuteGearList[dataModel.startMinuteGear], for: .normal)
         }
         if dataModel.endHour >= 0 && dataModel.endHour < hourList.count {
             endHourButton.setTitle(hourList[dataModel.endHour], for: .normal)
         }
-        if dataModel.endMinuteGear >= 0 && dataModel.endMinuteGear < minuteGearList.count {
-            endMinuteButton.setTitle(minuteGearList[dataModel.endMinuteGear], for: .normal)
+        if dataModel.endMinuteGear >= 0 && dataModel.endMinuteGear < currentMinuteGearList.count {
+            endMinuteButton.setTitle(currentMinuteGearList[dataModel.endMinuteGear], for: .normal)
         }
         intervalMsgLabel.text = "Report Interval \(dataModel.index + 1)"
         intervalTextField.text = MKValid.safeString(dataModel.interval)
@@ -385,17 +395,17 @@ public class MKLoRaSwiftTimeSegmentedCell: MKSwiftBaseCell {
         let minuteButton = start ? startMinuteButton : endMinuteButton
 
         var selectedRow = 0
-        for i in 0..<minuteGearList.count {
-            if minuteButton.titleLabel?.text == minuteGearList[i] {
+        for i in 0..<currentMinuteGearList.count {
+            if minuteButton.titleLabel?.text == currentMinuteGearList[i] {
                 selectedRow = i
                 break
             }
         }
 
         let pickerView = MKSwiftPickerView()
-        pickerView.showPickView(with: minuteGearList, selectedRow: selectedRow) { [weak self] currentRow in
+        pickerView.showPickView(with: currentMinuteGearList, selectedRow: selectedRow) { [weak self] currentRow in
             guard let self = self else { return }
-            minuteButton.setTitle(self.minuteGearList[currentRow], for: .normal)
+            minuteButton.setTitle(self.currentMinuteGearList[currentRow], for: .normal)
             self.delegate?.mk_loraModuleTimeSegmentedCellMinuteGearButtonPressed(self.dataModel?.index ?? 0, start: start, minuteGear: currentRow)
         }
     }

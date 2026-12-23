@@ -29,6 +29,9 @@ public protocol MKLoRaSwiftTimeSegmentedPageProtocol: MKLoRaSwiftDeviceModePageB
 
     /// 页面标题，不实现时使用默认值
     var pageTitle: String { get }
+
+    /// 时间点的分钟档位展示列表，不实现时使用默认的 00~59
+    func timePointMinuteGearList() -> [String]?
 }
 
 public extension MKLoRaSwiftTimeSegmentedPageProtocol {
@@ -39,6 +42,10 @@ public extension MKLoRaSwiftTimeSegmentedPageProtocol {
 
     var pageTitle: String {
         "Time-Segmented Mode"
+    }
+
+    func timePointMinuteGearList() -> [String]? {
+        nil
     }
 
     /// 父协议要求的写接口，转发到带 pointList 的专门签名

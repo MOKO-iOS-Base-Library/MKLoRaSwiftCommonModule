@@ -223,6 +223,9 @@ extension MKLoRaSwiftTimeSegmentedController: UITableViewDataSource {
             return cell
         }
         let cell = MKLoRaSwiftTimeSegmentedCell.initCellWithTableView(tableView)
+        if let minuteGearList = pageProtocol?.timePointMinuteGearList() {
+            cell.minuteGearList = minuteGearList
+        }
         cell.dataModel = section2List[indexPath.row]
         cell.delegate = self
         cell.resetFlagForFrame()
